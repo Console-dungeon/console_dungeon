@@ -16,4 +16,11 @@ public class Monster extends Creature{
     public String toString() {
         return "";
     }
+
+    @Override
+    public void onDeath(Creature creature) {
+
+    }
+
+
 }

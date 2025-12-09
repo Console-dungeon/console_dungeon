@@ -2,10 +2,11 @@ package src.creatures;
 
 abstract public class Creature {
     protected final String name;
-    protected int health, strength, armor, level;
+    protected int health, strength, armor, level, MAX_HEALTH;
 
     public Creature(int strength, int level, int armor, String name){
         this.health = 100;
+        this.MAX_HEALTH = 100;
 
         if(strength <= 10)
             this.strength = strength;
@@ -30,16 +31,19 @@ abstract public class Creature {
 
     public void takeDamage(int damage){
         int damageTaken = damage-armor;
-        if(health < damageTaken)
+        if(health < damageTaken){
             health = 0;
+            onDeath();
+        }
         else health -= damageTaken;
-        this.isAlive();
     }
 
     public boolean isAlive(){
         return health > 0;
     }
 
+
     @Override
     abstract public String toString();
+    abstract public void onDeath(? extends Creature);
 }

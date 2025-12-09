@@ -4,6 +4,7 @@ import src.items.Inventory;
 public class Player extends Creature{
     private int experience;
     private Inventory inventory;
+    private int levelUpTreshold = level *5;
 
 
     public Player(int strength, int level, int armor, String name) {
@@ -24,8 +25,39 @@ public class Player extends Creature{
         return experience;
     }
 
+    public int getLevel(){
+        return level;
+    }
+
+    public boolean levelUp(){
+        if(experience >= levelUpTreshold){
+            level++;
+            MAX_HEALTH += 10;
+            health = MAX_HEALTH; //reset to full health
+            if(level%2 == 0) //add armor for every even level
+                armor += 1;
+            strength += 1;
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public void attack(Creature defender, int roll){
+        float expBonus = 1 + (float)(experience/100);
+        float damage= (float)(strength * roll*0.3)*expBonus;
+
+        defender.takeDamage(Math.round(damage));
+    }
+
     @Override
     public String toString() {
         return "Player "+name+" ";
     }
+
+    @Override
+    public void onDeath() {
+        //placeholder; game ends
+    }
+
 }
