@@ -26,14 +26,14 @@ abstract public class Creature {
 
     public void attack(Creature defender, int roll){
         float damage= (float)(strength * roll*0.3);
-        defender.takeDamage(Math.round(damage));
+        defender.takeDamage(Math.round(damage), this);
     }
 
-    public void takeDamage(int damage){
+    public void takeDamage(int damage, Creature attacker){
         int damageTaken = damage-armor;
         if(health < damageTaken){
             health = 0;
-            onDeath();
+            onDeath(attacker);
         }
         else health -= damageTaken;
     }
@@ -45,5 +45,5 @@ abstract public class Creature {
 
     @Override
     abstract public String toString();
-    abstract public void onDeath(? extends Creature);
+    abstract public void onDeath(Creature attacker);
 }

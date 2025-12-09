@@ -1,6 +1,8 @@
 package src.creatures;
 import src.items.Inventory;
 
+import java.util.HashMap;
+
 public class Player extends Creature{
     private int experience;
     private Inventory inventory;
@@ -16,6 +18,7 @@ public class Player extends Creature{
     public boolean setExperience(int exp){
        if(exp > 0) {
            experience += exp;
+           levelUp();
            return true;
        }
        return false;
@@ -42,12 +45,16 @@ public class Player extends Creature{
         return false;
     }
 
+    public HashMap<Item, Integer> getInventory(){
+        return inventory.getInventory();
+    }
+
     @Override
     public void attack(Creature defender, int roll){
         float expBonus = 1 + (float)(experience/100);
         float damage= (float)(strength * roll*0.3)*expBonus;
 
-        defender.takeDamage(Math.round(damage));
+        defender.takeDamage(Math.round(damage), this);
     }
 
     @Override
@@ -56,7 +63,7 @@ public class Player extends Creature{
     }
 
     @Override
-    public void onDeath() {
+    public void onDeath(Creature attacker) {
         //placeholder; game ends
     }
 

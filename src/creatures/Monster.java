@@ -17,9 +17,17 @@ public class Monster extends Creature{
         return "";
     }
 
-    @Override
-    public void onDeath(Creature creature) {
 
+    @Override
+    public void onDeath(Creature attacker) {
+        if(attacker instanceof Player player){
+            player.setExperience(level); //monster level
+
+            //player.getInventory().put();
+            //do stworzenia loot droping
+            //oczekiwanie na klasy loot'u, generatora?
+
+        }
     }
 
 

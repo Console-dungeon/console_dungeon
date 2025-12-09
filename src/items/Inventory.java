@@ -35,8 +35,7 @@ public class Inventory {
         return true;
     }
 
-    public boolean showInventory(){
-        //placeholder
-        return true;
+    public HashMap<Item, Integer> getInventory(){
+        return inventory;
     }
 }
