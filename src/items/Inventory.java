@@ -1,5 +1,7 @@
 package src.items;
 
+import src.world.Item;
+
 import java.util.HashMap;
 
 public class Inventory {
@@ -22,7 +24,7 @@ public class Inventory {
             return true;
         }
         //if inventory full
-        if (inventory.size() <= inventoryCapacity) {
+        if (inventory.size() >= inventoryCapacity) {
             return false;
         }
 
@@ -35,8 +37,7 @@ public class Inventory {
         return true;
     }
 
-    public boolean showInventory(){
-        //placeholder
-        return true;
+    public HashMap<Item, Integer> getInventory(){
+        return inventory;
     }
 }
