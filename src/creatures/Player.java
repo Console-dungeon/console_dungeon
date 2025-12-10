@@ -1,12 +1,12 @@
 package src.creatures;
 import src.items.Inventory;
+import src.world.Item;
 
 import java.util.HashMap;
 
 public class Player extends Creature{
     private int experience;
     private Inventory inventory;
-    private int levelUpTreshold = level *5;
 
 
     public Player(int strength, int level, int armor, String name) {
@@ -32,8 +32,12 @@ public class Player extends Creature{
         return level;
     }
 
+    private int getLevelUpTreshold(){
+        return level * 5;
+    }
+
     public boolean levelUp(){
-        if(experience >= levelUpTreshold){
+        if(experience >= getLevelUpTreshold()){
             level++;
             MAX_HEALTH += 10;
             health = MAX_HEALTH; //reset to full health
@@ -51,7 +55,7 @@ public class Player extends Creature{
 
     @Override
     public void attack(Creature defender, int roll){
-        float expBonus = 1 + (float)(experience/100);
+        float expBonus = 1 + (experience/100f);
         float damage= (float)(strength * roll*0.3)*expBonus;
 
         defender.takeDamage(Math.round(damage), this);

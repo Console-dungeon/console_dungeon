@@ -1,6 +1,7 @@
 package src.creatures;
 
 abstract public class Creature {
+    private static final float DAMAGE_MULTIPLIER = 0.3f;
     protected final String name;
     protected int health, strength, armor, level, MAX_HEALTH;
 
@@ -8,29 +9,32 @@ abstract public class Creature {
         this.health = 100;
         this.MAX_HEALTH = 100;
 
-        if(strength <= 10)
-            this.strength = strength;
-        else this.strength = 5;
+        this.strength = Math.min(strength, 10);
+        this.level = Math.min(level, 10);
+        this.armor = Math.min(armor, 10);
 
-        if(level <= 10)
-            this.level = level;
-        else this.level = 1;
+        this.name = name;
+    }
 
-        if(armor <= 10)
-            this.armor = armor;
-        else this.armor = 5;
+    public Creature(int health, int strength, int level, int armor, String name){
+        this.health = health;
+        this.MAX_HEALTH = 100;
+
+        this.strength = Math.min(strength, 10);
+        this.level = Math.min(level, 10);
+        this.armor = Math.min(armor, 10);
 
         this.name = name;
     }
 
 
     public void attack(Creature defender, int roll){
-        float damage= (float)(strength * roll*0.3);
+        float damage= (float)(strength * roll*DAMAGE_MULTIPLIER);
         defender.takeDamage(Math.round(damage), this);
     }
 
     public void takeDamage(int damage, Creature attacker){
-        int damageTaken = damage-armor;
+        int damageTaken = Math.max(damage-armor, 0);
         if(health < damageTaken){
             health = 0;
             onDeath(attacker);
