@@ -1,7 +1,10 @@
 package dungeon;
 
+import dungeon.engine.GameEngine;
+
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Evil World");
+        GameEngine engine = GameEngine.getInstance();
+        engine.init();
     }
 }
