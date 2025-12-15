@@ -1,7 +1,6 @@
-package src.items;
+package dungeon.items;
 
-import src.world.Item;
-
+import dungeon.world.Item;
 import java.util.HashMap;
 
 public class Inventory {
@@ -9,21 +8,20 @@ public class Inventory {
     private HashMap<Item, Integer> inventory;
     private int inventoryCapacity;
 
-    public Inventory(int inventoryCapacity){
+    public Inventory(int inventoryCapacity) {
         inventory = new HashMap<>();
         this.inventoryCapacity = inventoryCapacity;
     }
 
-
     public boolean putInventory(Item item, int count) {
-        //if item exists
+        // if item exists
         Integer itemCount = inventory.get(item);
         if (itemCount != null) {
             itemCount += count;
             inventory.put(item, itemCount);
             return true;
         }
-        //if inventory full
+        // if inventory full
         if (inventory.size() >= inventoryCapacity) {
             return false;
         }
@@ -33,11 +31,11 @@ public class Inventory {
     }
 
     public boolean useInventory(Item item, int count) {
-        //placeholder
+        // placeholder
         return true;
     }
 
-    public HashMap<Item, Integer> getInventory(){
+    public HashMap<Item, Integer> getInventory() {
         return inventory;
     }
 }
