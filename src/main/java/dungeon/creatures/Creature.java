@@ -44,6 +44,10 @@ public abstract class Creature {
         return health > 0;
     }
 
+    public String getName() {
+        return this.name;
+    }
+
     @Override
     public abstract String toString();
 

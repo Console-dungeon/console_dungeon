@@ -6,7 +6,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 public class GameEngine {
-    private static GameEngine instance;
+    private static volatile GameEngine instance;
     private CardLayout cardLayout;
     private StartPanel startPanel;
     private GamePanel gamePanel;

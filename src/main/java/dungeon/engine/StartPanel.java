@@ -16,27 +16,32 @@ public class StartPanel extends JPanel {
     private final GameEngine gameEngine;
 
     public StartPanel(GameEngine gameEngine) {
+        int TEXT_FIELD_WIDTH = 15;
+        int BASE_SPACING = 10;
+        int LARGE_SPACING = 250;
+        float TITLE_FONT_SIZE = 24.0f;
+
         this.gameEngine = gameEngine;
 
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
         JLabel nameLabel = new JLabel("Podaj imię bohatera:");
         nameLabel.setForeground(Color.ORANGE);
-        nameLabel.setFont(nameLabel.getFont().deriveFont(24.0f));
+        nameLabel.setFont(nameLabel.getFont().deriveFont(TITLE_FONT_SIZE));
         nameLabel.setAlignmentX(CENTER_ALIGNMENT);
 
-        nameField = new JTextField(15);
+        nameField = new JTextField(TEXT_FIELD_WIDTH);
         nameField.setMaximumSize(nameField.getPreferredSize());
         nameField.setAlignmentX(CENTER_ALIGNMENT);
 
         startButton = new JButton("Start");
         startButton.setAlignmentX(CENTER_ALIGNMENT);
 
-        add(Box.createVerticalStrut(250));
+        add(Box.createVerticalStrut(LARGE_SPACING));
         add(nameLabel);
-        add(Box.createVerticalStrut(10));
+        add(Box.createVerticalStrut(BASE_SPACING));
         add(nameField);
-        add(Box.createVerticalStrut(10));
+        add(Box.createVerticalStrut(BASE_SPACING));
         add(startButton);
 
         startButton.addActionListener(e -> submitName());
@@ -52,8 +57,8 @@ public class StartPanel extends JPanel {
 
     private void submitName() {
         String playerName = nameField.getText();
-        if (!playerName.isEmpty()) {
-            gameEngine.start(nameField.getText());
+        if (!playerName.trim().isEmpty()) {
+            gameEngine.start(playerName);
         }
     }
 }
