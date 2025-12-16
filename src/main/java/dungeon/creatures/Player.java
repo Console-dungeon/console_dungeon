@@ -7,7 +7,6 @@ import java.util.HashMap;
 public class Player extends Creature {
     private int experience;
     private Inventory inventory;
-    private final String name;
 
     public Player(String name) {
         this(5, 1, 2, name);
@@ -16,7 +15,6 @@ public class Player extends Creature {
     public Player(int strength, int level, int armor, String name) {
         super(strength, level, armor, name);
 
-        this.name = name;
         this.experience = 0;
         this.inventory = new Inventory(10);
     }
@@ -36,10 +34,6 @@ public class Player extends Creature {
 
     public int getLevel() {
         return level;
-    }
-
-    public String getName() {
-        return this.name;
     }
 
     private int getLevelUpTreshold() {
