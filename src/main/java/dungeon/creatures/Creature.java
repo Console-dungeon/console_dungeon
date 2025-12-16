@@ -28,13 +28,13 @@ public abstract class Creature {
     }
 
     public void attack(Creature defender, int roll) {
-        float damage = (float) (strength * roll * DAMAGE_MULTIPLIER);
+        float damage = strength * roll * DAMAGE_MULTIPLIER;
         defender.takeDamage(Math.round(damage), this);
     }
 
     public void takeDamage(int damage, Creature attacker) {
         int damageTaken = Math.max(damage - armor, 0);
-        if (health < damageTaken) {
+        if (health <= damageTaken) {
             health = 0;
             onDeath(attacker);
         } else health -= damageTaken;
