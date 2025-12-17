@@ -74,4 +74,7 @@ public class Player extends Creature {
     public void onDeath(Creature attacker) {
         // placeholder; game ends
     }
+
+    @Override
+    public void onInteract(Player player) {}
 }

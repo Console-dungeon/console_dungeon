@@ -1,6 +1,8 @@
 package dungeon.creatures;
 
-public abstract class Creature {
+import dungeon.engine.Interactable;
+
+public abstract class Creature implements Interactable {
     private static final float DAMAGE_MULTIPLIER = 0.3f;
     protected final String name;
     protected int health, strength, armor, level, MAX_HEALTH;

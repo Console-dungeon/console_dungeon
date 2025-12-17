@@ -1,4 +1,4 @@
-package dungeon.interactions;
+package dungeon.engine;
 
 import dungeon.creatures.Monster;
 import dungeon.creatures.Player;
@@ -9,11 +9,9 @@ public class InteractionManager {
     public void interact(Player player, Object target) {
 
         if (target instanceof Monster monster) {
-            new MonsterInteraction(player, monster).execute();
-        }
-
-        else if (target instanceof Chest chest) {
-            new ChestInteraction(player, chest).execute();
+            monster.onInteract(player);
+        } else if (target instanceof Chest chest) {
+            chest.onInteract(player);
         }
     }
 }
