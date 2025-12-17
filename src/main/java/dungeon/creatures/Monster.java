@@ -1,5 +1,7 @@
 package dungeon.creatures;
 
+import static dungeon.utils.Dice.roll;
+
 import java.util.Random;
 
 public class Monster extends Creature {
@@ -25,6 +27,16 @@ public class Monster extends Creature {
             // do stworzenia loot droping
             // oczekiwanie na klasy loot'u, generatora?
 
+        }
+    }
+
+    @Override
+    public void onInteract(Player player) {
+        // prosta walka aż do śmierci
+        while (player.isAlive() && this.isAlive()) {
+            player.attack(this, roll());
+            if (!this.isAlive()) break;
+            this.attack(player, roll());
         }
     }
 }

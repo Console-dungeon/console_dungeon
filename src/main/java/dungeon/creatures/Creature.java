@@ -1,6 +1,8 @@
 package dungeon.creatures;
 
-public abstract class Creature {
+import dungeon.engine.Interactable;
+
+public abstract class Creature implements Interactable {
     private static final float DAMAGE_MULTIPLIER = 0.3f;
     protected final String name;
     protected int health, strength, armor, level, MAX_HEALTH;
@@ -28,13 +30,13 @@ public abstract class Creature {
     }
 
     public void attack(Creature defender, int roll) {
-        float damage = (float) (strength * roll * DAMAGE_MULTIPLIER);
+        float damage = strength * roll * DAMAGE_MULTIPLIER;
         defender.takeDamage(Math.round(damage), this);
     }
 
     public void takeDamage(int damage, Creature attacker) {
         int damageTaken = Math.max(damage - armor, 0);
-        if (health < damageTaken) {
+        if (health <= damageTaken) {
             health = 0;
             onDeath(attacker);
         } else health -= damageTaken;
