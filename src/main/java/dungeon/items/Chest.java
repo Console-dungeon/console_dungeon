@@ -20,7 +20,7 @@ public class Chest implements Interactable {
         for (var entry : loot.entrySet()) {
             Item item = entry.getKey();
             int count = entry.getValue();
-            player.getInventory().put(item, count);
+            player.getInventory().putInventory(item, count);
         }
     }
 }
