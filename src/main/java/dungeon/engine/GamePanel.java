@@ -1,24 +1,29 @@
 package dungeon.engine;
 
+import dungeon.creatures.Monster;
 import dungeon.creatures.Player;
-import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.Image;
+import dungeon.items.Chest;
+
+import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.util.HashMap;
+import java.util.Map;
 import javax.imageio.ImageIO;
 import javax.swing.JPanel;
 
 public class GamePanel extends JPanel implements KeyListener {
     private int playerPosX = 9;
     private int playerPosY = 9;
+    private Map<Point, Interactable> interactableMap = new HashMap<>();
+    InteractionManager interactionManager = new InteractionManager();
 
     private static final int HERO_SIZE = 50;
     private static final int MARGIN_X = 10;
     private static final int MARGIN_Y = 25;
     private static final int GRID_CELL_SIZE = 20;
 
-    private static Image playerIcon = null;
+    private static Image playerIcon, chestIcon, monsterIcon;
     protected final Player player;
 
     public GamePanel(String playerName) {
@@ -27,11 +32,15 @@ public class GamePanel extends JPanel implements KeyListener {
         this.player = new Player(playerName);
         try {
             playerIcon = ImageIO.read(getClass().getResource("/assets/warrior.png"));
+            monsterIcon = ImageIO.read(getClass().getResource("/assets/monster.png"));
+            chestIcon = ImageIO.read(getClass().getResource("/assets/chest.png"));
         } catch (Exception e) {
-            System.err.println("Failed to load player icon: " + e.getMessage());
+            System.err.println("Failed to load icon: " + e.getMessage());
             e.printStackTrace();
             throw new RuntimeException(e);
         }
+        interactableMap.put(new Point(15,15), new Chest());
+        interactableMap.put(new Point(30,30), new Monster(2,2,2,2,"Test"));
     }
 
     @Override
@@ -53,6 +62,15 @@ public class GamePanel extends JPanel implements KeyListener {
                 playerPosY = Math.min(maxY, playerPosY + 1);
                 break;
         }
+        Point pos = new Point(playerPosX, playerPosY);
+        Interactable obj = interactableMap.get(pos);
+        if(obj != null){
+            interactionManager.interact(player, obj);
+            if(obj instanceof Chest)
+                interactableMap.remove(pos);
+            if(obj instanceof Monster monster && !monster.isAlive())
+                interactableMap.remove(pos);
+        }
         repaint();
     }
 
@@ -63,7 +81,15 @@ public class GamePanel extends JPanel implements KeyListener {
         g.setColor(Color.DARK_GRAY);
         g.fillRect(0, 0, getWidth(), getHeight());
 
-        this.drawChest(g);
+        for(var entry : interactableMap.entrySet()){
+            Point p = entry.getKey();
+            Interactable obj = entry.getValue();
+            if(obj instanceof Chest)
+                this.drawChest(g, p);
+            if(obj instanceof Monster)
+                this.drawMonster(g, p);
+        }
+
         this.drawHero(g);
         this.drawHealthBar(g);
     }
@@ -98,17 +124,18 @@ public class GamePanel extends JPanel implements KeyListener {
         g.drawString("Health 100", HERO_NAME_OFFSET_X, HERO_NAME_OFFSET_Y);
     }
 
-    private void drawChest(Graphics g) {
-        try {
-            Image chest = ImageIO.read(getClass().getResource("/assets/chest.png"));
+    private void drawChest(Graphics g, Point p) {
+                    // Todo: Adjust chest position randomly within the panel
+            int x = MARGIN_X + p.x * GRID_CELL_SIZE;
+            int y = MARGIN_Y + p.y * GRID_CELL_SIZE;
+            g.drawImage(chestIcon, x, y, 50, 50, this);
 
-            // Todo: Adjust chest position randomly within the panel
-            g.drawImage(chest, 300, 300, 50, 50, this);
-        } catch (Exception e) {
-            System.err.println("Failed to load or draw chest image: " + e.getMessage());
-            e.printStackTrace();
-            throw new RuntimeException(e);
-        }
+    }
+
+    private void drawMonster(Graphics g, Point p) {
+            int x = MARGIN_X + p.x * GRID_CELL_SIZE;
+            int y = MARGIN_Y + p.y * GRID_CELL_SIZE;
+            g.drawImage(monsterIcon, x, y, 50, 50, this);
     }
 
     @Override

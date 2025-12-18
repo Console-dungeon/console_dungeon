@@ -7,6 +7,8 @@ import java.util.HashMap;
 public class Player extends Creature {
     private int experience;
     private Inventory inventory;
+    private final int START_INVENTORY_CAPACITY = 9999;
+
 
     public Player(String name) {
         this(5, 1, 2, name);
@@ -16,7 +18,7 @@ public class Player extends Creature {
         super(strength, level, armor, name);
 
         this.experience = 0;
-        this.inventory = new Inventory(10);
+        this.inventory = new Inventory(START_INVENTORY_CAPACITY);
     }
 
     public boolean setExperience(int exp) {
