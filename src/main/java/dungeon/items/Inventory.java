@@ -30,9 +30,17 @@ public class Inventory {
         return true;
     }
 
-    public boolean useInventory(Item item, int count) {
-        // placeholder
-        return true;
+    public boolean useInventory(Item item) {
+        // if item exists
+        Integer itemCount = inventory.get(item);
+        if (itemCount != null) {
+            item.use();
+            itemCount--;
+            if (itemCount == 0) inventory.remove(item);
+            else inventory.put(item, itemCount);
+            return true;
+        }
+        return false;
     }
 
     public HashMap<Item, Integer> getInventory() {

@@ -53,8 +53,8 @@ public class Player extends Creature {
         return false;
     }
 
-    public HashMap<Item, Integer> getInventory() {
-        return inventory.getInventory();
+    public Inventory getInventory() {
+        return inventory;
     }
 
     @Override

@@ -11,6 +11,11 @@ public class Item {
         return name;
     }
 
+    public boolean use() {
+        // placeholder
+        return true;
+    }
+
     @Override
     public String toString() {
         return name;
