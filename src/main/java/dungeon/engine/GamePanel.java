@@ -31,7 +31,7 @@ public class GamePanel extends JPanel implements KeyListener {
         this.player = new Player(playerName);
         try {
             playerIcon = ImageIO.read(getClass().getResource("/assets/warrior.png"));
-            monsterIcon = ImageIO.read(getClass().getResource("/assets/monster.png"));
+            monsterIcon = ImageIO.read(getClass().getResource("/assets/green_monster.png"));
             chestIcon = ImageIO.read(getClass().getResource("/assets/chest.png"));
         } catch (Exception e) {
             System.err.println("Failed to load icon: " + e.getMessage());
