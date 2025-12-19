@@ -43,7 +43,8 @@ public class Inventory {
         return false;
     }
 
-    public HashMap<Item, Integer> getInventory() {
+    public HashMap<Item, Integer> getMap() {
         return inventory;
     }
+    public int getSlots() {return inventoryCapacity;}
 }
