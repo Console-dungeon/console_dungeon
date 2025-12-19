@@ -1,14 +1,11 @@
 package dungeon.creatures;
 
 import dungeon.items.Inventory;
-import dungeon.world.Item;
-import java.util.HashMap;
 
 public class Player extends Creature {
     private int experience;
     private Inventory inventory;
     private final int START_INVENTORY_CAPACITY = 9999;
-
 
     public Player(String name) {
         this(5, 1, 2, name);

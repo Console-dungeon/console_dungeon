@@ -12,13 +12,14 @@ public class Chest implements Interactable {
     public Chest(HashMap<Item, Integer> loot) {
         this.loot = loot;
     }
-    public Chest(){}
+
+    public Chest() {}
 
     @Override
     public void onInteract(Player player) {
         // na razie całościowe przepisanie skrzynki
         // do inventory gracza
-        if(loot != null) {
+        if (loot != null) {
             for (var entry : loot.entrySet()) {
                 Item item = entry.getKey();
                 int count = entry.getValue();

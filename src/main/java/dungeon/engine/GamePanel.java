@@ -3,7 +3,6 @@ package dungeon.engine;
 import dungeon.creatures.Monster;
 import dungeon.creatures.Player;
 import dungeon.items.Chest;
-
 import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
@@ -39,8 +38,8 @@ public class GamePanel extends JPanel implements KeyListener {
             e.printStackTrace();
             throw new RuntimeException(e);
         }
-        interactableMap.put(new Point(15,15), new Chest());
-        interactableMap.put(new Point(30,30), new Monster(2,2,2,2,"Test"));
+        interactableMap.put(new Point(15, 15), new Chest());
+        interactableMap.put(new Point(30, 30), new Monster(2, 2, 2, 2, "Test"));
     }
 
     @Override
@@ -62,14 +61,39 @@ public class GamePanel extends JPanel implements KeyListener {
                 playerPosY = Math.min(maxY, playerPosY + 1);
                 break;
         }
-        Point pos = new Point(playerPosX, playerPosY);
-        Interactable obj = interactableMap.get(pos);
-        if(obj != null){
-            interactionManager.interact(player, obj);
-            if(obj instanceof Chest)
-                interactableMap.remove(pos);
-            if(obj instanceof Monster monster && !monster.isAlive())
-                interactableMap.remove(pos);
+        Rectangle playerRect =
+                new Rectangle(
+                        MARGIN_X + playerPosX * GRID_CELL_SIZE,
+                        MARGIN_Y + playerPosY * GRID_CELL_SIZE,
+                        HERO_SIZE,
+                        HERO_SIZE);
+
+        Interactable hit = null;
+        Point hitPoint = null;
+
+        for (var entry : interactableMap.entrySet()) {
+            Point p = entry.getKey();
+            Interactable obj = entry.getValue();
+
+            Rectangle objRect =
+                    new Rectangle(
+                            MARGIN_X + p.x * GRID_CELL_SIZE,
+                            MARGIN_Y + p.y * GRID_CELL_SIZE,
+                            50,
+                            50);
+
+            if (playerRect.intersects(objRect)) {
+                hit = obj;
+                hitPoint = p;
+                break;
+            }
+        }
+
+        if (hit != null) {
+            interactionManager.interact(player, hit);
+            if (hit instanceof Chest) interactableMap.remove(hitPoint);
+            if (hit instanceof Monster monster && !monster.isAlive())
+                interactableMap.remove(hitPoint);
         }
         repaint();
     }
@@ -81,13 +105,11 @@ public class GamePanel extends JPanel implements KeyListener {
         g.setColor(Color.DARK_GRAY);
         g.fillRect(0, 0, getWidth(), getHeight());
 
-        for(var entry : interactableMap.entrySet()){
+        for (var entry : interactableMap.entrySet()) {
             Point p = entry.getKey();
             Interactable obj = entry.getValue();
-            if(obj instanceof Chest)
-                this.drawChest(g, p);
-            if(obj instanceof Monster)
-                this.drawMonster(g, p);
+            if (obj instanceof Chest) this.drawChest(g, p);
+            if (obj instanceof Monster) this.drawMonster(g, p);
         }
 
         this.drawHero(g);
@@ -125,17 +147,16 @@ public class GamePanel extends JPanel implements KeyListener {
     }
 
     private void drawChest(Graphics g, Point p) {
-                    // Todo: Adjust chest position randomly within the panel
-            int x = MARGIN_X + p.x * GRID_CELL_SIZE;
-            int y = MARGIN_Y + p.y * GRID_CELL_SIZE;
-            g.drawImage(chestIcon, x, y, 50, 50, this);
-
+        // Todo: Adjust chest position randomly within the panel
+        int x = MARGIN_X + p.x * GRID_CELL_SIZE;
+        int y = MARGIN_Y + p.y * GRID_CELL_SIZE;
+        g.drawImage(chestIcon, x, y, 50, 50, this);
     }
 
     private void drawMonster(Graphics g, Point p) {
-            int x = MARGIN_X + p.x * GRID_CELL_SIZE;
-            int y = MARGIN_Y + p.y * GRID_CELL_SIZE;
-            g.drawImage(monsterIcon, x, y, 50, 50, this);
+        int x = MARGIN_X + p.x * GRID_CELL_SIZE;
+        int y = MARGIN_Y + p.y * GRID_CELL_SIZE;
+        g.drawImage(monsterIcon, x, y, 50, 50, this);
     }
 
     @Override
