@@ -35,12 +35,24 @@ public class Player extends Creature {
         return level;
     }
 
-    private int getLevelUpTreshold() {
+    public int getLevelUpThreshold() {
         return level * 5;
     }
 
+    public int getHealth() {
+        return health;
+    }
+
+    public int getStrength() {
+        return strength;
+    }
+
+    public int getArmor() {
+        return armor;
+    }
+
     public boolean levelUp() {
-        if (experience >= getLevelUpTreshold()) {
+        if (experience >= getLevelUpThreshold()) {
             level++;
             MAX_HEALTH += 10;
             health = MAX_HEALTH; // reset to full health

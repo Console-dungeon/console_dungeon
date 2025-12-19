@@ -33,10 +33,14 @@ public class Monster extends Creature {
     @Override
     public void onInteract(Player player) {
         // prosta walka aż do śmierci
+        System.out.println("HP gracza przed: " + player.getHealth());
+        System.out.println("HP potwora przed: " + this.health);
         while (player.isAlive() && this.isAlive()) {
             player.attack(this, roll());
             if (!this.isAlive()) break;
             this.attack(player, roll());
         }
+        System.out.println("HP gracza po: " + player.getHealth());
+        System.out.println("HP potwora po: " + this.health);
     }
 }

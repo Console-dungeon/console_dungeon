@@ -39,7 +39,7 @@ public class GamePanel extends JPanel implements KeyListener {
             throw new RuntimeException(e);
         }
         interactableMap.put(new Point(15, 15), new Chest());
-        interactableMap.put(new Point(30, 30), new Monster(2, 2, 2, 2, "Test"));
+        interactableMap.put(new Point(30, 30), new Monster(2, 10, 2, 2, "Test"));
     }
 
     @Override
@@ -113,7 +113,7 @@ public class GamePanel extends JPanel implements KeyListener {
         }
 
         this.drawHero(g);
-        this.drawHealthBar(g);
+        this.drawStatsBar(g);
     }
 
     private void drawHero(Graphics g) {
@@ -130,20 +130,60 @@ public class GamePanel extends JPanel implements KeyListener {
         g.drawString(player.getName(), x + NAME_OFFSET_X, y + HERO_SIZE + NAME_OFFSET_Y);
     }
 
-    private void drawHealthBar(Graphics g) {
-        int HEALTH_BAR_WIDTH = 120;
-        int HEALTH_BAR_HEIGHT = 20;
-        int HEALTH_OFFSET = 10;
+    private void drawStatsBar(Graphics g) {
+        int BAR_HEIGHT = 20;
+        int OFFSET = 10;
 
-        g.setColor(Color.GREEN);
-        g.fillRect(HEALTH_OFFSET, HEALTH_OFFSET, HEALTH_BAR_WIDTH, HEALTH_BAR_HEIGHT);
+        int BAR_OFFSET_X = 15;
+        int BAR_OFFSET_Y = 25;
 
-        int HERO_NAME_OFFSET_Y = 25;
-        int HERO_NAME_OFFSET_X = 15;
+        g.setFont(new Font("Monospaced", Font.BOLD, 16));
+        FontMetrics fm = g.getFontMetrics();
 
+        String[] stats = {
+            "Health: " + player.getHealth(),
+            "EXP: " + player.getExperience() + "/" + player.getLevelUpThreshold(),
+            "Level: " + player.getLevel(),
+            "Strength: " + player.getStrength(),
+            "Armor: " + player.getArmor()
+        };
+
+        // policz szerokość całego paska
+        int totalWidth = 0;
+        for (String s : stats) {
+            totalWidth += fm.stringWidth(s) + OFFSET;
+        }
+
+        // tło
+        Graphics2D g2 = (Graphics2D) g;
+        g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.7f));
+        g2.setPaint(
+                new GradientPaint(
+                        BAR_OFFSET_X,
+                        BAR_OFFSET_Y - BAR_HEIGHT + 5,
+                        new Color(0, 120, 0),
+                        BAR_OFFSET_X,
+                        BAR_OFFSET_Y + 5,
+                        new Color(0, 180, 0)));
+        g2.fillRect(BAR_OFFSET_X, BAR_OFFSET_Y - BAR_HEIGHT + 5, totalWidth, BAR_HEIGHT);
+
+        // ramka
         g.setColor(Color.BLACK);
-        g.setFont(new java.awt.Font("Monospaced", java.awt.Font.BOLD, 16));
-        g.drawString("Health 100", HERO_NAME_OFFSET_X, HERO_NAME_OFFSET_Y);
+        g.drawRect(BAR_OFFSET_X, BAR_OFFSET_Y - BAR_HEIGHT + 5, totalWidth, BAR_HEIGHT);
+
+        // tekst + pionowe kreski
+        int x = BAR_OFFSET_X + 5;
+        for (String s : stats) {
+            g.drawString(s, x, BAR_OFFSET_Y);
+            x += fm.stringWidth(s) + OFFSET;
+
+            // pionowa kreska separatora
+            g.drawLine(
+                    x - OFFSET / 2,
+                    BAR_OFFSET_Y - BAR_HEIGHT + 5,
+                    x - OFFSET / 2,
+                    BAR_OFFSET_Y + 5);
+        }
     }
 
     private void drawChest(Graphics g, Point p) {
