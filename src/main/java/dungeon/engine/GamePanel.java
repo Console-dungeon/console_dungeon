@@ -3,6 +3,9 @@ package dungeon.engine;
 import dungeon.creatures.Monster;
 import dungeon.creatures.Player;
 import dungeon.items.Chest;
+import dungeon.items.Inventory;
+import dungeon.world.Item;
+
 import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
@@ -10,6 +13,8 @@ import java.util.HashMap;
 import java.util.Map;
 import javax.imageio.ImageIO;
 import javax.swing.JPanel;
+
+import static java.awt.Color.green;
 
 public class GamePanel extends JPanel implements KeyListener {
     private int playerPosX = 9;
@@ -91,7 +96,8 @@ public class GamePanel extends JPanel implements KeyListener {
 
         if (hit != null) {
             interactionManager.interact(player, hit);
-            if (hit instanceof Chest) interactableMap.remove(hitPoint);
+            if (hit instanceof Chest)
+                interactableMap.remove(hitPoint);
             if (hit instanceof Monster monster && !monster.isAlive())
                 interactableMap.remove(hitPoint);
         }
@@ -114,6 +120,7 @@ public class GamePanel extends JPanel implements KeyListener {
 
         this.drawHero(g);
         this.drawStatsBar(g);
+        this.drawInventory(g);
     }
 
     private void drawHero(Graphics g) {
@@ -183,6 +190,47 @@ public class GamePanel extends JPanel implements KeyListener {
                     BAR_OFFSET_Y - BAR_HEIGHT + 5,
                     x - OFFSET / 2,
                     BAR_OFFSET_Y + 5);
+        }
+    }
+
+    private void drawInventory(Graphics g) {
+        Inventory inv = player.getInventory();
+        int slots = inv.getSlots();
+
+        int SLOT_WIDTH = 45;
+        int SLOT_HEIGHT = 45;
+        int OFFSET = 10;
+
+        int totalWidth = slots * SLOT_WIDTH + (slots + 1) * OFFSET;
+
+        int panelX = (getWidth() - totalWidth) / 2;
+        int panelY = getHeight() - SLOT_HEIGHT - OFFSET * 3;
+
+        Graphics2D g2 = (Graphics2D) g;
+
+        // tło
+        g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.75f));
+        g2.setColor(new Color(30, 30, 30)); // ciemna szarość
+        g2.fillRoundRect(panelX, panelY, totalWidth, SLOT_HEIGHT + OFFSET * 2, 12, 12);
+
+        // ramka
+        g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 1f));
+        g2.setColor(new Color(80, 80, 80)); // jaśniejsza ramka
+        g2.drawRoundRect(panelX, panelY, totalWidth, SLOT_HEIGHT + OFFSET * 2, 12, 12);
+
+        // sloty
+        int x = panelX + OFFSET;
+        int y = panelY + OFFSET;
+
+        for (int i = 0; i < slots; i++) {
+
+            g2.setColor(new Color(60, 60, 60));
+            g2.fillRect(x, y, SLOT_WIDTH, SLOT_HEIGHT);
+
+            g2.setColor(new Color(120, 120, 120));
+            g2.drawRect(x, y, SLOT_WIDTH, SLOT_HEIGHT);
+
+            x += SLOT_WIDTH + OFFSET;
         }
     }
 

@@ -5,7 +5,7 @@ import dungeon.items.Inventory;
 public class Player extends Creature {
     private int experience;
     private Inventory inventory;
-    private final int START_INVENTORY_CAPACITY = 9999;
+    private final int START_INVENTORY_SLOTS = 5;
 
     public Player(String name) {
         this(5, 1, 2, name);
@@ -15,7 +15,7 @@ public class Player extends Creature {
         super(strength, level, armor, name);
 
         this.experience = 0;
-        this.inventory = new Inventory(START_INVENTORY_CAPACITY);
+        this.inventory = new Inventory(START_INVENTORY_SLOTS);
     }
 
     public boolean setExperience(int exp) {
