@@ -1,16 +1,19 @@
 package dungeon.items;
 
-import dungeon.world.Item;
+import dungeon.creatures.Player;
+
 import java.util.HashMap;
 
 public class Inventory {
 
+    private Player player;
     private HashMap<Item, Integer> inventory;
     private int inventoryCapacity;
 
-    public Inventory(int inventoryCapacity) {
+    public Inventory(int inventoryCapacity, Player player) {
         inventory = new HashMap<>();
         this.inventoryCapacity = inventoryCapacity;
+        this.player = player;
     }
 
     public boolean putInventory(Item item, int count) {
@@ -34,7 +37,7 @@ public class Inventory {
         // if item exists
         Integer itemCount = inventory.get(item);
         if (itemCount != null) {
-            item.use();
+            item.use(player);
             itemCount--;
             if (itemCount == 0) inventory.remove(item);
             else inventory.put(item, itemCount);

@@ -4,6 +4,8 @@ package dungeon.world;
 // import dungeon.creatures.MonsterFactory;
 // import dungeon.items.Item;
 
+import dungeon.items.Item;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;

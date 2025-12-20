@@ -15,7 +15,7 @@ public class Player extends Creature {
         super(strength, level, armor, name);
 
         this.experience = 0;
-        this.inventory = new Inventory(START_INVENTORY_SLOTS);
+        this.inventory = new Inventory(START_INVENTORY_SLOTS, this);
     }
 
     public boolean setExperience(int exp) {
@@ -26,6 +26,16 @@ public class Player extends Creature {
         }
         return false;
     }
+
+    public void setArmor(int armor){
+        this.armor += armor;
+    }
+
+    public void setStrength(int str){
+        this.strength += str;
+    }
+
+    public void setHealth(int hlth) {this.health += hlth; }
 
     public int getExperience() {
         return experience;
@@ -49,6 +59,10 @@ public class Player extends Creature {
 
     public int getArmor() {
         return armor;
+    }
+
+    public int getMAX_HEALTH(){
+        return MAX_HEALTH;
     }
 
     public boolean levelUp() {
