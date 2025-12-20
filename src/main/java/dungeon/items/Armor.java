@@ -6,8 +6,8 @@ public class Armor extends Item{
 
     private final int ARMOR;
 
-    public Armor(String name, int armor) {
-        super(name);
+    public Armor(int armor) {
+        super();
         this.ARMOR = armor;
     }
 

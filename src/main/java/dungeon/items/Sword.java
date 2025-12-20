@@ -6,8 +6,8 @@ public class Sword extends Item{
 
     private final int STRENGTH;
 
-    public Sword(String name, int str) {
-        super(name);
+    public Sword(int str) {
+        super();
         this.STRENGTH = str;
     }
 

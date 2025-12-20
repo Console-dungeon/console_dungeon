@@ -5,8 +5,8 @@ import dungeon.creatures.Player;
 public class Potion extends Item{
     private final int HEALTH;
 
-    public Potion(String name, int hlth) {
-        super(name);
+    public Potion(int hlth) {
+        super();
         this.HEALTH = hlth;
     }
 
