@@ -86,8 +86,8 @@ public class Map {
 
             if (rand.nextInt(100) < 20) {
                 String itemName = lootItems[rand.nextInt(lootItems.length)];
-                Item loot = new Item(itemName);
-                newRoom.setLoot(loot);
+                //Item loot = new Item(itemName);
+                //newRoom.setLoot(loot);
             }
         }
 
@@ -96,6 +96,6 @@ public class Map {
         // bossRoom.setMonster(boss);
 
         String bossItemName = lootItems[rand.nextInt(lootItems.length)];
-        bossRoom.setLoot(new Item(bossItemName));
+        //bossRoom.setLoot(new Item(bossItemName));
     }
 }

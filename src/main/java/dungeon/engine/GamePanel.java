@@ -4,7 +4,6 @@ import dungeon.creatures.Monster;
 import dungeon.creatures.Player;
 import dungeon.items.Chest;
 import dungeon.items.Inventory;
-import dungeon.world.Item;
 
 import java.awt.*;
 import java.awt.event.KeyEvent;
@@ -13,8 +12,6 @@ import java.util.HashMap;
 import java.util.Map;
 import javax.imageio.ImageIO;
 import javax.swing.JPanel;
-
-import static java.awt.Color.green;
 
 public class GamePanel extends JPanel implements KeyListener {
     private int playerPosX = 9;
