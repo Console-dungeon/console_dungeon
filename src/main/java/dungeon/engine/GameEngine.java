@@ -1,7 +1,7 @@
 package dungeon.engine;
 
 import java.awt.CardLayout;
-import java.awt.Dimension;
+
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
@@ -13,9 +13,8 @@ public class GameEngine {
     private JPanel cards;
 
     public void init() {
-        JFrame frame = new JFrame("LEGENDS OF JAVA");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setPreferredSize(new Dimension(1200, 800));
+        WindowManager windowManager = new WindowManager("LEGENDS OF JAVA", 800, 600);
+        JFrame frame = windowManager.getFrame();
 
         this.cardLayout = new CardLayout();
         this.cards = new JPanel(this.cardLayout);
@@ -25,8 +24,7 @@ public class GameEngine {
         cards.add("start", this.startPanel);
         frame.add(cards);
 
-        frame.pack();
-        frame.setVisible(true);
+        windowManager.show();
         this.showStartScreen();
     }
 
