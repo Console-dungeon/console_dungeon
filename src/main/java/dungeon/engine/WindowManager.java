@@ -15,12 +15,8 @@ public class WindowManager extends JFrame {
         this.frame.setLocationRelativeTo(null);
     }
 
-    public void setContent(Container content) {
-        frame.setContentPane(content);
-        frame.pack();
-    }
-
     public void show() {
+        frame.pack();
         frame.setVisible(true);
     }
 
