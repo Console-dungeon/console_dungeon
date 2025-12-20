@@ -1,6 +1,8 @@
 package dungeon.world;
 
 import dungeon.creatures.Monster;
+import dungeon.items.Item;
+
 import java.util.EnumMap;
 
 // import dungeon.Items.Item;

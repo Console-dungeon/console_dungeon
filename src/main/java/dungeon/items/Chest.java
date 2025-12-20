@@ -2,7 +2,7 @@ package dungeon.items;
 
 import dungeon.creatures.Player;
 import dungeon.engine.Interactable;
-import dungeon.world.Item;
+
 import java.util.HashMap;
 
 public class Chest implements Interactable {
