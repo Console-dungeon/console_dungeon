@@ -1,7 +1,5 @@
 package dungeon.creatures;
 
-import static dungeon.utils.Dice.roll;
-
 import java.util.Random;
 
 public class Monster extends Creature {
@@ -33,12 +31,13 @@ public class Monster extends Creature {
     @Override
     public void onInteract(Player player) {
         // prosta walka aż do śmierci
+        Random rand = new Random();
         System.out.println("HP gracza przed: " + player.getHealth());
         System.out.println("HP potwora przed: " + this.health);
         while (player.isAlive() && this.isAlive()) {
-            player.attack(this, roll());
+            player.attack(this, rand.nextInt(21));
             if (!this.isAlive()) break;
-            this.attack(player, roll());
+            this.attack(player, rand.nextInt(21));
         }
         System.out.println("HP gracza po: " + player.getHealth());
         System.out.println("HP potwora po: " + this.health);
