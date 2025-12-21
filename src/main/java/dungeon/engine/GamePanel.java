@@ -2,46 +2,91 @@ package dungeon.engine;
 
 import dungeon.creatures.Monster;
 import dungeon.creatures.Player;
-import dungeon.items.Chest;
-import dungeon.items.Inventory;
-
+import dungeon.items.*;
 import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.HashMap;
 import java.util.Map;
 import javax.imageio.ImageIO;
-import javax.swing.JPanel;
+import javax.swing.*;
 
 public class GamePanel extends JPanel implements KeyListener {
     private int playerPosX = 9;
     private int playerPosY = 9;
     private Map<Point, Interactable> interactableMap = new HashMap<>();
-    InteractionManager interactionManager = new InteractionManager();
+    private InteractionManager interactionManager = new InteractionManager();
+    private Map<Rectangle, Item> inventorySlots = new HashMap<>();
 
     private static final int HERO_SIZE = 50;
     private static final int MARGIN_X = 10;
     private static final int MARGIN_Y = 25;
     private static final int GRID_CELL_SIZE = 20;
 
-    private static Image playerIcon, chestIcon, monsterIcon;
+    private static Image playerIcon, chestIcon, monsterIcon, swordIcon, armorIcon, potionIcon;
     protected final Player player;
 
     public GamePanel(String playerName) {
         setFocusable(true);
         addKeyListener(this);
         this.player = new Player(playerName);
+        ItemFactory itemFactory = new ItemFactory(player);
+        // test inventory
+        player.getInventory().putInventory(new Potion(10), 1);
+        player.getInventory().putInventory(new Sword(20), 1);
+        player.getInventory().putInventory(new Armor(20), 1);
+        addMouseListener(
+                new MouseAdapter() {
+                    @Override
+                    public void mouseClicked(MouseEvent e) {
+                        handleMouseClick(e);
+                    }
+                });
+
         try {
             playerIcon = ImageIO.read(getClass().getResource("/assets/warrior.png"));
             monsterIcon = ImageIO.read(getClass().getResource("/assets/green_monster.png"));
             chestIcon = ImageIO.read(getClass().getResource("/assets/chest.png"));
+            swordIcon = ImageIO.read(getClass().getResource("/assets/sword.png"));
+            armorIcon = ImageIO.read(getClass().getResource("/assets/armor.png"));
+            potionIcon = ImageIO.read(getClass().getResource("/assets/potion.png"));
         } catch (Exception e) {
             System.err.println("Failed to load icon: " + e.getMessage());
             e.printStackTrace();
             throw new RuntimeException(e);
         }
         interactableMap.put(new Point(15, 15), new Chest());
-        interactableMap.put(new Point(30, 30), new Monster(2, 10, 2, 2, "Test"));
+        interactableMap.put(new Point(30, 30), new Monster(9999, 9999, 2, 5, "Test"));
+    }
+
+    private void handleMouseClick(MouseEvent e) {
+        if (SwingUtilities.isLeftMouseButton(e)) {
+            handleInventoryClick(e);
+            // handleChestClick(e);
+        }
+    }
+
+    private void handleInventoryClick(MouseEvent e) {
+        if (inventorySlots == null) return;
+
+        /*  for (int i = 0; i < inventorySlots.length; i++) {
+            if (inventorySlots[i].contains(e.getPoint())) {
+
+                Item item = player.getInventory(;
+                if (item != null) {
+                    item.use(player); // użycie itemu
+
+                    if (item.isConsumed()) {
+                        player.getInventory().removeItem(i);
+                    }
+
+                    repaint();
+                }
+                return;
+            }
+        }*/
     }
 
     @Override
@@ -93,8 +138,7 @@ public class GamePanel extends JPanel implements KeyListener {
 
         if (hit != null) {
             interactionManager.interact(player, hit);
-            if (hit instanceof Chest)
-                interactableMap.remove(hitPoint);
+            if (hit instanceof Chest) interactableMap.remove(hitPoint);
             if (hit instanceof Monster monster && !monster.isAlive())
                 interactableMap.remove(hitPoint);
         }
@@ -192,6 +236,7 @@ public class GamePanel extends JPanel implements KeyListener {
 
     private void drawInventory(Graphics g) {
         Inventory inv = player.getInventory();
+        HashMap<Item, Integer> invMap = inv.getMap();
         int slots = inv.getSlots();
 
         int SLOT_WIDTH = 45;
@@ -226,6 +271,20 @@ public class GamePanel extends JPanel implements KeyListener {
 
             g2.setColor(new Color(120, 120, 120));
             g2.drawRect(x, y, SLOT_WIDTH, SLOT_HEIGHT);
+
+            x += SLOT_WIDTH + OFFSET;
+        }
+        // wypełnienie slotów itemami
+        x = panelX + OFFSET;
+        y = panelY + OFFSET;
+
+        for (Item i : invMap.keySet()) {
+
+            inventorySlots.put(new Rectangle(x, y, SLOT_WIDTH, SLOT_HEIGHT), i);
+
+            if (i instanceof Armor) g.drawImage(armorIcon, x, y, 45, 45, this);
+            if (i instanceof Potion) g.drawImage(potionIcon, x, y, 45, 45, this);
+            if (i instanceof Sword) g.drawImage(swordIcon, x, y, 45, 45, this);
 
             x += SLOT_WIDTH + OFFSET;
         }
