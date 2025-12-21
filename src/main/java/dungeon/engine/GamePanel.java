@@ -18,7 +18,9 @@ public class GamePanel extends JPanel implements KeyListener {
     private int playerPosY = 9;
     private Map<Point, Interactable> interactableMap = new HashMap<>();
     private InteractionManager interactionManager = new InteractionManager();
-    private Map<Rectangle, Item> inventorySlots = new HashMap<>();
+    private Map<Integer, Item> inventorySlots = new HashMap<>();
+    private Inventory inv;
+    private HashMap<Item, Integer> invMap;
 
     private static final int HERO_SIZE = 50;
     private static final int MARGIN_X = 10;
@@ -33,17 +35,13 @@ public class GamePanel extends JPanel implements KeyListener {
         addKeyListener(this);
         this.player = new Player(playerName);
         ItemFactory itemFactory = new ItemFactory(player);
+        inv = player.getInventory();
+        invMap = inv.getMap();
+
         // test inventory
         player.getInventory().putInventory(new Potion(10), 1);
         player.getInventory().putInventory(new Sword(20), 1);
         player.getInventory().putInventory(new Armor(20), 1);
-        addMouseListener(
-                new MouseAdapter() {
-                    @Override
-                    public void mouseClicked(MouseEvent e) {
-                        handleMouseClick(e);
-                    }
-                });
 
         try {
             playerIcon = ImageIO.read(getClass().getResource("/assets/warrior.png"));
@@ -58,35 +56,7 @@ public class GamePanel extends JPanel implements KeyListener {
             throw new RuntimeException(e);
         }
         interactableMap.put(new Point(15, 15), new Chest());
-        interactableMap.put(new Point(30, 30), new Monster(9999, 9999, 2, 5, "Test"));
-    }
-
-    private void handleMouseClick(MouseEvent e) {
-        if (SwingUtilities.isLeftMouseButton(e)) {
-            handleInventoryClick(e);
-            // handleChestClick(e);
-        }
-    }
-
-    private void handleInventoryClick(MouseEvent e) {
-        if (inventorySlots == null) return;
-
-        /*  for (int i = 0; i < inventorySlots.length; i++) {
-            if (inventorySlots[i].contains(e.getPoint())) {
-
-                Item item = player.getInventory(;
-                if (item != null) {
-                    item.use(player); // użycie itemu
-
-                    if (item.isConsumed()) {
-                        player.getInventory().removeItem(i);
-                    }
-
-                    repaint();
-                }
-                return;
-            }
-        }*/
+        interactableMap.put(new Point(20, 20), new Monster(9999, 9999, 2, 5, "Test"));
     }
 
     @Override
@@ -95,6 +65,7 @@ public class GamePanel extends JPanel implements KeyListener {
         int maxY = (getHeight() - MARGIN_Y - HERO_SIZE) / GRID_CELL_SIZE;
 
         switch (e.getKeyCode()) {
+            //RUCH
             case KeyEvent.VK_LEFT:
                 playerPosX = Math.max(0, playerPosX - 1);
                 break;
@@ -106,6 +77,22 @@ public class GamePanel extends JPanel implements KeyListener {
                 break;
             case KeyEvent.VK_DOWN:
                 playerPosY = Math.min(maxY, playerPosY + 1);
+                break;
+                //Inventory - sloty 1-5
+            case KeyEvent.VK_1:
+                useInventorySlot(0);
+                break;
+            case KeyEvent.VK_2:
+                useInventorySlot(1);
+                break;
+            case KeyEvent.VK_3:
+                useInventorySlot(2);
+                break;
+            case KeyEvent.VK_4:
+                useInventorySlot(3);
+                break;
+            case KeyEvent.VK_5:
+                useInventorySlot(4);
                 break;
         }
         Rectangle playerRect =
@@ -235,8 +222,7 @@ public class GamePanel extends JPanel implements KeyListener {
     }
 
     private void drawInventory(Graphics g) {
-        Inventory inv = player.getInventory();
-        HashMap<Item, Integer> invMap = inv.getMap();
+
         int slots = inv.getSlots();
 
         int SLOT_WIDTH = 45;
@@ -275,17 +261,20 @@ public class GamePanel extends JPanel implements KeyListener {
             x += SLOT_WIDTH + OFFSET;
         }
         // wypełnienie slotów itemami
+        inventorySlots.clear();
         x = panelX + OFFSET;
         y = panelY + OFFSET;
 
+        int index = 0;
         for (Item i : invMap.keySet()) {
 
-            inventorySlots.put(new Rectangle(x, y, SLOT_WIDTH, SLOT_HEIGHT), i);
+            inventorySlots.put(index, i);
 
             if (i instanceof Armor) g.drawImage(armorIcon, x, y, 45, 45, this);
             if (i instanceof Potion) g.drawImage(potionIcon, x, y, 45, 45, this);
             if (i instanceof Sword) g.drawImage(swordIcon, x, y, 45, 45, this);
 
+            index++;
             x += SLOT_WIDTH + OFFSET;
         }
     }
@@ -301,6 +290,12 @@ public class GamePanel extends JPanel implements KeyListener {
         int x = MARGIN_X + p.x * GRID_CELL_SIZE;
         int y = MARGIN_Y + p.y * GRID_CELL_SIZE;
         g.drawImage(monsterIcon, x, y, 50, 50, this);
+    }
+
+    private void useInventorySlot(int slotNumber){
+        Item item = inventorySlots.get(slotNumber);
+        inv.useInventory(item);
+        repaint();
     }
 
     @Override
