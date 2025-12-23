@@ -21,7 +21,7 @@ public class GameEngine {
 
         this.startPanel = new StartPanel(this);
 
-        cards.add("start", this.startPanel);
+        cards.add("start", new GamePanel("test"));
         frame.add(cards);
 
         windowManager.show();

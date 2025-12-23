@@ -2,50 +2,47 @@ package dungeon.engine;
 
 import java.awt.Color;
 import java.awt.Graphics;
-import javax.swing.Box;
+
 import javax.swing.BoxLayout;
-import javax.swing.JButton;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 public class StartPanel extends JPanel {
 
-    private JTextField nameField;
-    private JButton startButton;
+    private JTextField nameInput;
     private final GameEngine gameEngine;
 
     public StartPanel(GameEngine gameEngine) {
-        int TEXT_FIELD_WIDTH = 15;
-        int BASE_SPACING = 10;
-        int LARGE_SPACING = 250;
-        float TITLE_FONT_SIZE = 24.0f;
 
         this.gameEngine = gameEngine;
-
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
-        JLabel nameLabel = new JLabel("Podaj imię bohatera:");
-        nameLabel.setForeground(Color.ORANGE);
-        nameLabel.setFont(nameLabel.getFont().deriveFont(TITLE_FONT_SIZE));
-        nameLabel.setAlignmentX(CENTER_ALIGNMENT);
+        DrawUI drawer = new DrawUI();
 
-        nameField = new JTextField(TEXT_FIELD_WIDTH);
-        nameField.setMaximumSize(nameField.getPreferredSize());
-        nameField.setAlignmentX(CENTER_ALIGNMENT);
+        var label = drawer.label("Podaj imię bohatera:")
+                .color(Color.ORANGE)
+                .fontSize(24.0f)
+                .alignment(CENTER_ALIGNMENT)
+                .margin(250, 0, 20, 0)
+                .build();
 
-        startButton = new JButton("Start");
-        startButton.setAlignmentX(CENTER_ALIGNMENT);
+        nameInput = drawer.textField(15)
+                .alignment(CENTER_ALIGNMENT)
+                .build();
 
-        add(Box.createVerticalStrut(LARGE_SPACING));
-        add(nameLabel);
-        add(Box.createVerticalStrut(BASE_SPACING));
-        add(nameField);
-        add(Box.createVerticalStrut(BASE_SPACING));
+        var startButton = drawer.button("Start")
+                .alignment(CENTER_ALIGNMENT)
+                .build();
+
+        var gap = drawer.buildGap(0, 20);
+
+        add(label);
+        add(nameInput);
+        add(gap);
         add(startButton);
 
         startButton.addActionListener(e -> submitName());
-        nameField.addActionListener(e -> submitName());
+        nameInput.addActionListener(e -> submitName());
     }
 
     @Override
@@ -56,7 +53,7 @@ public class StartPanel extends JPanel {
     }
 
     private void submitName() {
-        String playerName = nameField.getText();
+        String playerName = nameInput.getText();
         if (!playerName.trim().isEmpty()) {
             gameEngine.start(playerName);
         }

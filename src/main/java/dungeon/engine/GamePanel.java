@@ -1,17 +1,24 @@
 package dungeon.engine;
 
-import dungeon.creatures.Monster;
-import dungeon.creatures.Player;
-import dungeon.items.Chest;
-import dungeon.items.Inventory;
-
-import java.awt.*;
+import java.awt.AlphaComposite;
+import java.awt.Color;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.Image;
+import java.awt.Point;
+import java.awt.Rectangle;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.util.HashMap;
 import java.util.Map;
+
 import javax.imageio.ImageIO;
 import javax.swing.JPanel;
+
+import dungeon.creatures.Monster;
+import dungeon.creatures.Player;
+import dungeon.items.Chest;
+import dungeon.items.Inventory;
 
 public class GamePanel extends JPanel implements KeyListener {
     private int playerPosX = 9;
@@ -63,12 +70,11 @@ public class GamePanel extends JPanel implements KeyListener {
                 playerPosY = Math.min(maxY, playerPosY + 1);
                 break;
         }
-        Rectangle playerRect =
-                new Rectangle(
-                        MARGIN_X + playerPosX * GRID_CELL_SIZE,
-                        MARGIN_Y + playerPosY * GRID_CELL_SIZE,
-                        HERO_SIZE,
-                        HERO_SIZE);
+        Rectangle playerRect = new Rectangle(
+                MARGIN_X + playerPosX * GRID_CELL_SIZE,
+                MARGIN_Y + playerPosY * GRID_CELL_SIZE,
+                HERO_SIZE,
+                HERO_SIZE);
 
         Interactable hit = null;
         Point hitPoint = null;
@@ -77,12 +83,11 @@ public class GamePanel extends JPanel implements KeyListener {
             Point p = entry.getKey();
             Interactable obj = entry.getValue();
 
-            Rectangle objRect =
-                    new Rectangle(
-                            MARGIN_X + p.x * GRID_CELL_SIZE,
-                            MARGIN_Y + p.y * GRID_CELL_SIZE,
-                            50,
-                            50);
+            Rectangle objRect = new Rectangle(
+                    MARGIN_X + p.x * GRID_CELL_SIZE,
+                    MARGIN_Y + p.y * GRID_CELL_SIZE,
+                    50,
+                    50);
 
             if (playerRect.intersects(objRect)) {
                 hit = obj;
@@ -111,8 +116,10 @@ public class GamePanel extends JPanel implements KeyListener {
         for (var entry : interactableMap.entrySet()) {
             Point p = entry.getKey();
             Interactable obj = entry.getValue();
-            if (obj instanceof Chest) this.drawChest(g, p);
-            if (obj instanceof Monster) this.drawMonster(g, p);
+            if (obj instanceof Chest)
+                this.drawChest(g, p);
+            if (obj instanceof Monster)
+                this.drawMonster(g, p);
         }
 
         this.drawHero(g);
@@ -135,63 +142,23 @@ public class GamePanel extends JPanel implements KeyListener {
     }
 
     private void drawStatsBar(Graphics g) {
-        int BAR_HEIGHT = 20;
-        int OFFSET = 10;
 
-        int BAR_OFFSET_X = 15;
-        int BAR_OFFSET_Y = 25;
-
-        g.setFont(new Font("Monospaced", Font.BOLD, 16));
-        FontMetrics fm = g.getFontMetrics();
-
-        String[] stats = {
-            "Health: " + player.getHealth(),
-            "EXP: " + player.getExperience() + "/" + player.getLevelUpThreshold(),
-            "Level: " + player.getLevel(),
-            "Strength: " + player.getStrength(),
-            "Armor: " + player.getArmor()
-        };
-
-        // policz szerokość całego paska
-        int totalWidth = 0;
-        for (String s : stats) {
-            totalWidth += fm.stringWidth(s) + OFFSET;
-        }
-
-        // tło
-        Graphics2D g2 = (Graphics2D) g;
-        g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.7f));
-        g2.setPaint(
-                new GradientPaint(
-                        BAR_OFFSET_X,
-                        BAR_OFFSET_Y - BAR_HEIGHT + 5,
-                        new Color(0, 120, 0),
-                        BAR_OFFSET_X,
-                        BAR_OFFSET_Y + 5,
-                        new Color(0, 180, 0)));
-        g2.fillRect(BAR_OFFSET_X, BAR_OFFSET_Y - BAR_HEIGHT + 5, totalWidth, BAR_HEIGHT);
-
-        // ramka
-        g.setColor(Color.BLACK);
-        g.drawRect(BAR_OFFSET_X, BAR_OFFSET_Y - BAR_HEIGHT + 5, totalWidth, BAR_HEIGHT);
-
-        // tekst + pionowe kreski
-        int x = BAR_OFFSET_X + 5;
-        for (String s : stats) {
-            g.drawString(s, x, BAR_OFFSET_Y);
-            x += fm.stringWidth(s) + OFFSET;
-
-            // pionowa kreska separatora
-            g.drawLine(
-                    x - OFFSET / 2,
-                    BAR_OFFSET_Y - BAR_HEIGHT + 5,
-                    x - OFFSET / 2,
-                    BAR_OFFSET_Y + 5);
-        }
+        DrawUI drawer = new DrawUI(g, this);
+        drawer
+                .horizontalPaneBuilder(20, 20, 15, 25)
+                .createBox("Health: " + player.getHealth())
+                .createBox("EXP: " + player.getExperience() + "/" + player.getLevelUpThreshold())
+                .createBox("Level: " + player.getLevel())
+                .createBox("Strength: " + player.getStrength())
+                .createBox("Armor: " + player.getArmor())
+                .setPadding(15)
+                .setBoxColor(Color.GREEN)
+                .build();
     }
 
     private void drawInventory(Graphics g) {
         Inventory inv = player.getInventory();
+
         int slots = inv.getSlots();
 
         int SLOT_WIDTH = 45;
@@ -245,8 +212,10 @@ public class GamePanel extends JPanel implements KeyListener {
     }
 
     @Override
-    public void keyReleased(KeyEvent e) {}
+    public void keyReleased(KeyEvent e) {
+    }
 
     @Override
-    public void keyTyped(KeyEvent e) {}
+    public void keyTyped(KeyEvent e) {
+    }
 }
