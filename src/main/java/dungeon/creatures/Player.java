@@ -27,15 +27,17 @@ public class Player extends Creature {
         return false;
     }
 
-    public void setArmor(int armor){
-        this.armor += armor;
+    public void setArmor(int armor) {
+        this.armor = armor;
     }
 
-    public void setStrength(int str){
-        this.strength += str;
+    public void setStrength(int str) {
+        this.strength = str;
     }
 
-    public void setHealth(int hlth) {this.health += hlth; }
+    public void setHealth(int hlth) {
+        this.health = hlth;
+    }
 
     public int getExperience() {
         return experience;
@@ -61,7 +63,7 @@ public class Player extends Creature {
         return armor;
     }
 
-    public int getMAX_HEALTH(){
+    public int getMAX_HEALTH() {
         return MAX_HEALTH;
     }
 
