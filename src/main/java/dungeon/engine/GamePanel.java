@@ -1,6 +1,7 @@
 package dungeon.engine;
 
 import dungeon.creatures.Monster;
+import dungeon.creatures.MonsterFactory;
 import dungeon.creatures.Player;
 import dungeon.items.*;
 import java.awt.*;
@@ -8,6 +9,7 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Random;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 
@@ -20,6 +22,10 @@ public class GamePanel extends JPanel implements KeyListener {
     private Inventory inv;
     private HashMap<Item, Integer> invMap;
 
+    // gameplay generator
+    private final MonsterFactory monsterFactory = new MonsterFactory();
+    private final ItemFactory itemFactory;
+
     private static final int HERO_SIZE = 50;
     private static final int MARGIN_X = 10;
     private static final int MARGIN_Y = 25;
@@ -28,23 +34,36 @@ public class GamePanel extends JPanel implements KeyListener {
     private static Image playerIcon, chestIcon, monsterIcon, swordIcon, armorIcon, potionIcon;
     protected final Player player;
 
+    private final Timer spawnTimer;
+
     public GamePanel(String playerName) {
         setFocusable(true);
         addKeyListener(this);
         this.player = new Player(playerName);
-        ItemFactory itemFactory = new ItemFactory(player);
         inv = player.getInventory();
         invMap = inv.getMap();
+        itemFactory = new ItemFactory(player);
 
-        // test inventory
-        player.getInventory().putInventory(new Potion(10), 5);
-        player.getInventory().putInventory(new Sword(20), 1);
-        player.getInventory().putInventory(new Armor(20), 1);
+        spawnTimer =
+                new Timer(
+                        5000,
+                        e -> {
+                            updateSpawnDelay();
+                            spawnRandomObject();
+                        });
+        spawnTimer.start();
 
-        // test monster and chest
-        interactableMap.put(new Point(15, 15), new Chest());
-        interactableMap.put(new Point(20, 20), new Monster(20, 5, 2, 5, "Test"));
+        /*
+                // test inventory
+                player.getInventory().putInventory(new Potion(10), 5);
+                player.getInventory().putInventory(new Sword(20), 1);
+                player.getInventory().putInventory(new Armor(20), 1);
 
+                // test monster and chest
+                interactableMap.put(new Point(15, 15), new Chest());
+                interactableMap.put(new Point(20, 20), new Monster(20, 5, 2, 5, "Test"));
+        */
+        // test inventory + monster + chest
         try {
             playerIcon = ImageIO.read(getClass().getResource("/assets/warrior.png"));
             monsterIcon = ImageIO.read(getClass().getResource("/assets/green_monster.png"));
@@ -57,6 +76,59 @@ public class GamePanel extends JPanel implements KeyListener {
             e.printStackTrace();
             throw new RuntimeException(e);
         }
+    }
+
+    public void updateSpawnDelay() {
+        int maxDelay = 5000;
+        int minDelay = 1000;
+
+        double progress = player.getLevel() / 10.0;
+        if (progress > 1.0) progress = 1.0;
+
+        int delay = (int) (maxDelay - (maxDelay - minDelay) * progress);
+        spawnTimer.setDelay(delay);
+    }
+
+    private void onPlayerDeath() {
+        JOptionPane.showMessageDialog(
+                this,
+                "You have died!\nYour journey ends here.",
+                "Game Over",
+                JOptionPane.WARNING_MESSAGE);
+
+        repaint();
+    }
+
+    private void spawnRandomObject() {
+        int maxX = (getWidth() - MARGIN_X - HERO_SIZE) / GRID_CELL_SIZE;
+        int maxY = (getHeight() - MARGIN_Y - HERO_SIZE) / GRID_CELL_SIZE;
+
+        Random r = new Random();
+        int x, y;
+
+        do {
+            x = r.nextInt(maxX);
+            y = r.nextInt(maxY);
+        } while ((x == playerPosX && y == playerPosY)
+                || interactableMap.containsKey(new Point(x, y)));
+
+        Point p = new Point(x, y);
+
+        // 50/50 chest/monster
+        if (r.nextBoolean()) {
+            Chest chest = itemFactory.chestGenerator();
+
+            interactableMap.put(p, chest);
+        } else {
+            if (r.nextBoolean()) {
+                Monster m = monsterFactory.generateBoss(player);
+                interactableMap.put(p, m);
+            }
+            Monster m = monsterFactory.generateMonster(player);
+            interactableMap.put(p, m);
+        }
+
+        repaint();
     }
 
     @Override
@@ -129,6 +201,11 @@ public class GamePanel extends JPanel implements KeyListener {
             if (hit instanceof Monster monster && !monster.isAlive())
                 interactableMap.remove(hitPoint);
         }
+
+        if (!player.isAlive()) {
+            onPlayerDeath();
+        }
+
         repaint();
     }
 

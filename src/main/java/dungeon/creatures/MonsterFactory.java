@@ -28,8 +28,8 @@ public class MonsterFactory {
     public Monster generateMonster(Player player) {
         int level = randomLevel(player);
 
-        int strength = 2 + level;
-        int armor = 1 + level / 2;
+        int strength = 5 + level;
+        int armor = 2 + level / 2;
         int health = 80 + level * 5;
 
         return new Monster(health, strength, level, armor, randomName());
@@ -38,8 +38,8 @@ public class MonsterFactory {
     public Monster generateBoss(Player player) {
         int level = randomLevel(player);
 
-        int strength = 5 + level;
-        int armor = 10 + level / 2;
+        int strength = 10 + level;
+        int armor = 20 + level / 2;
         int health = 150 + level * 5;
 
         return new Monster(health, strength, level, armor, randomName());

@@ -1,6 +1,7 @@
 package dungeon.creatures;
 
 import dungeon.items.Inventory;
+import javax.swing.*;
 
 public class Player extends Creature {
     private int experience;
@@ -48,7 +49,7 @@ public class Player extends Creature {
     }
 
     public int getLevelUpThreshold() {
-        return level * 5;
+        return level * 9;
     }
 
     public int getHealth() {
@@ -99,7 +100,7 @@ public class Player extends Creature {
 
     @Override
     public void onDeath(Creature attacker) {
-        // placeholder; game ends
+        // placeholder
     }
 
     @Override
