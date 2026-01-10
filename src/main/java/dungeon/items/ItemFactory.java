@@ -15,25 +15,23 @@ public class ItemFactory {
     }
 
     private final List<Supplier<Item>> generator =
-            List.of(
-                    () -> new Armor(randomStat()),
-                    () -> new Potion(randomStat()),
-                    () -> new Sword(randomStat()));
+            List.of(() -> new Armor(1), () -> new Potion(randomStat() * 15), () -> new Sword(1));
 
     private int randomStat() {
-        return player.getLevel() + (random.nextInt(3) - 1);
+        return player.getLevel() + (random.nextInt(3));
     }
 
-    public HashMap<Item, Integer> chestGenerator() {
-        HashMap<Item, Integer> chest = new HashMap<>();
-        int itemsDraw = random.nextInt(player.getLevel());
+    public Chest chestGenerator() {
+        HashMap<Item, Integer> loot = new HashMap<>();
+        int itemsDraw = random.nextInt(3) + 1;
         int index = random.nextInt(generator.size());
-        int count = random.nextInt(random.nextInt(player.getLevel()));
+        // int count = random.nextInt(player.getLevel() +1);
+        int count = 1;
         for (int i = 0; i < itemsDraw; i++) {
             Item item = generator.get(random.nextInt(generator.size())).get();
-            int exists = chest.getOrDefault(item, 0);
-            chest.put(item, exists + count);
+            int exists = loot.getOrDefault(item, 0);
+            loot.put(item, exists + count);
         }
-        return chest;
+        return new Chest(loot);
     }
 }
