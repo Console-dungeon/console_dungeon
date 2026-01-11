@@ -12,11 +12,11 @@ public class WindowManager extends JFrame {
         this.frame = new JFrame(title);
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.frame.setPreferredSize(new Dimension(width, height));
-        this.frame.setLocationRelativeTo(null);
     }
 
     public void show() {
         frame.pack();
+        frame.setLocationRelativeTo(null);
         frame.setVisible(true);
     }
 
@@ -38,6 +38,7 @@ public class WindowManager extends JFrame {
             frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
         } else {
             frame.setExtendedState(JFrame.NORMAL);
+            frame.setLocationRelativeTo(null);
         }
 
         frame.setVisible(true);
